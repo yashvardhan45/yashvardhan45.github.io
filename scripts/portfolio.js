@@ -416,7 +416,7 @@ if (visual && canvas) {
 }
 
 const revealTargets = document.querySelectorAll(
-  ".section-heading, .work-card, .game-card, .timeline-entry, .about-details, .skills-panel, .impact-stat, .contact-inner h2",
+  ".section-heading, .work-card, .game-card, .timeline-entry, .about-details, .skills-panel, .impact-stat, .contact-inner h2, .quiz-heading, .quiz-card",
 );
 
 if ("IntersectionObserver" in window && !reducedMotion.matches) {

@@ -65,7 +65,7 @@
         </div>
         <div class="hero-visual" role="region" aria-label="Interactive animated 3D orbital sculpture">
           <canvas class="three-canvas" aria-hidden="true"></canvas>
-          <div class="visual-label"><span>FIG. 01</span><span>MAKING SENSE OF SIGNAL</span></div>
+          <div class="visual-label"><button class="secret-trigger" type="button" aria-label="Reveal a hidden orbital message">FIG. 01</button><span>MAKING SENSE OF SIGNAL</span></div>
           <div class="orbit orbit-one"></div>
           <div class="orbit orbit-two"></div>
           <div class="orbit orbit-three"></div>
@@ -282,8 +282,25 @@
           <div class="contact-meta"><a href="mailto:vjyashvardhan.786@gmail.com">vjyashvardhan.786@gmail.com</a><a href="tel:8405961111">840-596-1111</a></div>
         </div>
       </section>
+
+      <section class="quiz-section page-wrap" id="visitor-quiz">
+        <div class="quiz-heading">
+          <p class="eyebrow">05 / VISITOR CHECK-IN</p>
+          <h2>Did you catch<br><span class="muted">the details?</span></h2>
+          <p>Three quick questions about the work on this site. Just for fun — your answers stay in this browser.</p>
+        </div>
+        <div class="quiz-card">
+          <div class="quiz-topline"><span class="quiz-step">QUESTION 01 / 03</span><span class="quiz-score">0 CORRECT</span></div>
+          <div class="quiz-progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span class="quiz-progress-fill"></span></div>
+          <h3 class="quiz-question" id="quiz-question">Which forecasting model was enhanced with new probability distributions?</h3>
+          <div class="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+          <p class="quiz-feedback" role="status" aria-live="polite">Pick the answer you think is right.</p>
+          <button class="button button-primary quiz-next" type="button" hidden>Next question <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
     </main>
 
+    <div class="secret-toast" role="status" aria-live="polite" aria-atomic="true"></div>
     <footer class="site-footer page-wrap">
       <a class="wordmark" href="#home" aria-label="Back to top">yv<span>.</span></a>
       <span>Designed &amp; built by Yash Vardhan</span>
@@ -291,5 +308,7 @@
       <span class="copyright">© 2026</span>
     </footer>
     <script type="module" src="scripts/minigames.js"></script>
+    <script type="module" src="scripts/easter-eggs.js"></script>
+    <script type="module" src="scripts/visitor-quiz.js"></script>
   </body>
 </html>

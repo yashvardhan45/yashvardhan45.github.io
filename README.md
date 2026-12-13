@@ -6,7 +6,7 @@ Personal portfolio for GitHub Pages: [yashvardhan45.github.io](https://yashvardh
 
 Open `index.html` in a browser, or serve this folder with any static web server. The site has no build step; its CDN-powered enhancements require an internet connection.
 
-The page uses Tailwind's browser CDN and Three.js from jsDelivr, so those interactive enhancements need an internet connection. If WebGL is unavailable, the CSS orbital illustration remains as a fallback. Motion includes scroll reveals, count-up highlights, animated project artwork, pointer-responsive card lighting, and a contextual cursor with magnetic links on mouse/trackpad. The playground includes Signal Catch (pointer, touch, or arrow keys) and Pulse Check (reaction-time test). The 3D scene can be paused with its control, and system reduced-motion settings are respected.
+The page uses Tailwind's browser CDN and Three.js from jsDelivr, so those interactive enhancements need an internet connection. If WebGL is unavailable, the CSS orbital illustration remains as a fallback. Motion includes scroll reveals, count-up highlights, animated project artwork, pointer-responsive card lighting, and a contextual cursor with magnetic links on mouse/trackpad. The playground includes Signal Catch (pointer, touch, or arrow keys), Pulse Check (reaction-time test), a three-question visitor quiz, and several hidden Easter eggs. Quiz answers stay in the browser; no response data is sent or saved. The 3D scene can be paused with its control, and system reduced-motion settings are respected.
 
 ## Optional Blender model
 
