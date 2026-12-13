@@ -26,7 +26,7 @@ for (const entry of gameEntries) {
   const arrow = document.createElement("span");
   arrow.className = "game-gate-arrow";
   arrow.setAttribute("aria-hidden", "true");
-  arrow.textContent = "↗";
+  arrow.textContent = "";
   button.append(kicker, title, hint, arrow);
   entry.prepend(button);
   gateButtons.push(button);
