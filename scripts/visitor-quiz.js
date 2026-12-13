@@ -1,5 +1,3 @@
-import { awardGameScore } from "./game-score.js";
-
 const questions = [
   {
     question: "Which forecasting model was enhanced with new probability distributions?",
@@ -74,7 +72,6 @@ if (card) {
     const isCorrect = answerIndex === current.correct;
     if (isCorrect) {
       score += 1;
-      awardGameScore(100, "Portfolio quiz");
     }
     scoreOutput.textContent = `${score} CORRECT`;
 
@@ -84,7 +81,7 @@ if (card) {
       else if (index === answerIndex) option.classList.add("is-incorrect");
     });
 
-    feedback.textContent = `${isCorrect ? "Correct! +100 XP." : "Not quite."} ${current.explanation}`;
+    feedback.textContent = `${isCorrect ? "Correct!" : "Not quite."} ${current.explanation}`;
     updateProgress(questionIndex + 1);
     nextButton.hidden = false;
   }

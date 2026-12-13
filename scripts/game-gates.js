@@ -1,6 +1,6 @@
 const root = document.documentElement;
 const gameEntries = document.querySelectorAll(
-  ".game-card, .quiz-card, [data-milestone-arena]",
+  ".game-card, [data-milestone-arena]",
 );
 const gateButtons = [];
 
