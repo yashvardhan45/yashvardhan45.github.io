@@ -198,15 +198,40 @@ a { color: inherit; text-decoration: none; }
 .milestone-progress { grid-column: 1 / -1; height: 2px; overflow: hidden; background: #313a30; }
 .milestone-progress-fill { display: block; width: 0; height: 100%; background: var(--green); box-shadow: 0 0 10px #cbf27a7a; transition: width .3s ease; }
 .milestone-instruction { margin: 11px 0; color: #879184; font-size: 9px; line-height: 1.65; }
-.milestone-track { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 6px; }
-.milestone-node { min-width: 0; min-height: 55px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px; padding: 7px; border: 1px solid #343d33; background: #151a16; color: #8d9789; text-align: left; cursor: pointer; transition: border-color .2s, color .2s, background .2s, transform .2s; }
-.milestone-node:not(:disabled):hover { transform: translateY(-2px); border-color: #708456; color: #d3ddc9; }
-.milestone-node:disabled { cursor: not-allowed; opacity: .43; }
+.milestone-track { display: grid; grid-template-columns: repeat(auto-fit, minmax(54px, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.milestone-node { min-width: 0; min-height: 48px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px; padding: 7px; border: 1px solid #343d33; background: #151a16; color: #8d9789; text-align: left; transition: border-color .2s, color .2s, background .2s; }
 .milestone-node.is-unlocked { border-color: #4a5940; color: #bdc9b3; }
-.milestone-node.is-selected { border-color: var(--green); background: #222b1e; color: var(--green); }
-.milestone-node:focus-visible, .milestone-reset:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.milestone-node.is-current { border-color: #8da969; background: #1c2419; color: var(--green); box-shadow: inset 0 0 18px #cbf27a0b; }
 .milestone-node-number { color: var(--green); font: 8px var(--mono); }
 .milestone-node-title { display: -webkit-box; overflow: hidden; font: 8px/1.35 var(--sans); -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.arena-hud { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; padding: 9px 10px; border: 1px solid #303830; background: #111512; }
+.arena-stat { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+.arena-stat > span { color: #7e8a77; font: 7px var(--mono); letter-spacing: .06em; }
+.arena-stat strong { color: var(--green); font: 500 10px var(--mono); white-space: nowrap; }
+.arena-challenge { min-height: 207px; margin-top: 10px; padding: 13px; border: 1px solid #343e31; background: radial-gradient(ellipse at 50% 30%, #20291d, #111512 78%); }
+.arena-round-label { color: #8d9a83; font: 8px var(--mono); letter-spacing: .09em; }
+.arena-clue { min-height: 31px; margin: 10px 0; color: #c3ccbd; font-size: 10px; line-height: 1.65; }
+.scrambled-letters { min-height: 33px; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; margin: 12px 0; }
+.scrambled-letter { min-width: 23px; height: 29px; display: grid; place-items: center; padding-inline: 5px; border: 1px solid #536547; background: #20291d; color: var(--green); font: 500 12px var(--mono); animation: signal-letter-in .25s ease both; }
+.scrambled-letter:nth-child(2n) { animation-delay: 35ms; }
+.scrambled-letter:nth-child(3n) { animation-delay: 70ms; }
+@keyframes signal-letter-in { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+.arena-answer-form { display: flex; gap: 7px; margin-top: 10px; }
+.arena-answer-input { min-width: 0; flex: 1; height: 38px; padding: 0 10px; border: 1px solid #3c4938; border-radius: 0; outline: none; background: #0e120f; color: var(--ink); font: 10px var(--mono); text-transform: uppercase; }
+.arena-answer-input::placeholder { color: #677164; text-transform: none; }
+.arena-answer-input:focus { border-color: var(--green); box-shadow: 0 0 0 2px #cbf27a19; }
+.arena-answer-input:disabled { opacity: .65; }
+.arena-action { min-height: 37px; padding: 0 11px; border: 1px solid #667b4f; background: var(--green); color: #151a11; font: 600 9px var(--sans); cursor: pointer; transition: transform .18s ease, background .18s ease, opacity .18s ease; }
+.arena-action:hover { transform: translateY(-1px); background: #ddff9a; }
+.arena-action:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.arena-action:disabled { cursor: default; opacity: .55; transform: none; }
+.arena-start { margin-top: 8px; }
+.arena-next { margin-top: 8px; }
+.arena-action[hidden] { display: none; }
+.arena-feedback { min-height: 29px; margin: 9px 0 0; color: #aab5a3; font-size: 9px; line-height: 1.65; }
+.milestone-arena[data-state="solved"] .arena-feedback { color: var(--green); }
+.milestone-arena[data-state="complete"] .arena-challenge { border-color: #708b53; }
+.milestone-detail[hidden] { display: none; }
 .milestone-detail { min-height: 106px; margin-top: 9px; padding: 11px; border-left: 2px solid #536a40; background: #111512; }
 .milestone-detail-index { display: block; color: #829078; font: 7px var(--mono); letter-spacing: .08em; }
 .milestone-detail-title { display: block; margin-top: 6px; color: #d8e2d0; font: 500 11px var(--display); }
@@ -215,6 +240,7 @@ a { color: inherit; text-decoration: none; }
 .milestone-status { color: #819076; font: 7px var(--mono); letter-spacing: .06em; }
 .milestone-reset { padding: 5px 8px; border: 1px solid #414c3a; background: transparent; color: var(--green); font: 8px var(--mono); cursor: pointer; }
 .milestone-reset[hidden] { display: none; }
+.screen-reader-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 .about-trails { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 26px; }
 .about-trails .milestone-mount { margin-top: 0; }
 .skills-panel > .milestone-mount { margin-top: 22px; }
@@ -370,7 +396,7 @@ html.egg-pulsar .three-canvas { filter: hue-rotate(130deg) saturate(1.5); }
   .work-art { height: 170px; }
   .work-content h3 { font-size: 15px; }
   .milestone-arena { padding: 11px; }
-  .milestone-track { gap: 4px; }
+  .milestone-track { grid-template-columns: repeat(auto-fit, minmax(48px, 1fr)); gap: 4px; }
   .milestone-node { padding: 6px; }
   .milestone-node-title { font-size: 7px; }
   .about-trails { gap: 12px; }
@@ -415,8 +441,11 @@ html.egg-pulsar .three-canvas { filter: hue-rotate(130deg) saturate(1.5); }
   .work-text-card .flow-step { width: 87px; }
   .flow-step { width: 82px; height: 83px; }
   .about-trails { grid-template-columns: 1fr; }
-  .milestone-track { grid-auto-columns: minmax(64px, 1fr); overflow-x: auto; padding: 2px 2px 6px; }
+  .milestone-track { grid-template-columns: repeat(auto-fit, minmax(56px, 1fr)); padding: 2px 2px 6px; }
   .milestone-node { min-height: 58px; }
+  .arena-answer-form { flex-wrap: wrap; }
+  .arena-answer-input { flex-basis: 100%; }
+  .arena-submit { width: 100%; }
   .milestone-detail { min-height: 116px; }
   .games-grid { grid-template-columns: 1fr; }
   .game-card { padding: 16px; }
@@ -452,6 +481,7 @@ html.egg-pulsar .three-canvas { filter: hue-rotate(130deg) saturate(1.5); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
   .hero-copy, .status-dot, .work-card.is-visible .dashboard-bars i, .work-card.is-visible .picasso-frame, .work-card.is-visible .event-flow > i { animation: none !important; }
+  .scrambled-letter { animation: none !important; }
   .egg-status .status-dot { animation: none !important; }
   .reaction-display .pulse-orbit { animation: none !important; }
   .egg-signature .hero h1 .accent, .egg-loop .wordmark span { animation: none !important; }
