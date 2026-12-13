@@ -1,6 +1,6 @@
 const root = document.documentElement;
 const unlockButton = document.querySelector("#unlock-games");
-const firstGame = document.querySelector(".game-card");
+const firstArena = document.querySelector('[data-milestone-arena="forecasting"]');
 
 function createFirefly() {
   const firefly = document.createElement("span");
@@ -47,8 +47,8 @@ function createFirefly() {
   return firefly;
 }
 
-if (!unlockButton || !firstGame) {
-  throw new Error("Game unlock button or first game is missing from the page.");
+if (!unlockButton || !firstArena) {
+  throw new Error("Game unlock button or forecasting arena is missing from the page.");
 }
 
 unlockButton.append(...Array.from({ length: 7 }, createFirefly));
@@ -59,7 +59,7 @@ function unlockEveryGame() {
   root.classList.add("games-unlocked");
   window.requestAnimationFrame(() => {
     window.requestAnimationFrame(() => {
-      firstGame.scrollIntoView({
+      firstArena.scrollIntoView({
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
           ? "auto"
           : "smooth",
