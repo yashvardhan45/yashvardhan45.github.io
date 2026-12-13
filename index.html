@@ -50,7 +50,7 @@
     <main>
       <section class="hero page-wrap" id="home">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot"></span> SOFTWARE ENGINEER <span class="eyebrow-divider">/</span> INDIA</p>
+          <p class="eyebrow"><button class="status-dot" type="button" aria-label="Reveal a hidden status message"></button> SOFTWARE ENGINEER <span class="eyebrow-divider">/</span> INDIA</p>
           <h1>I build reliable<br>systems with <span class="accent">real impact.</span></h1>
           <p class="hero-intro">I’m Yash — an engineer at the intersection of backend systems, machine learning, and observability. I turn complex problems into useful, production-ready products.</p>
           <div class="hero-actions">
@@ -73,8 +73,8 @@
           <div class="node node-top"></div>
           <div class="node node-right"></div>
           <div class="node node-bottom"></div>
-          <div class="visual-coordinate coordinate-top">23° 25' N</div>
-          <div class="visual-coordinate coordinate-bottom">85° 26' E</div>
+          <div class="visual-coordinate coordinate-top">28° 32' N</div>
+          <div class="visual-coordinate coordinate-bottom">77° 23' E</div>
           <div class="visual-caption">Curious by default.<br>Intentional by design.</div>
           <button class="motion-toggle rounded-full border border-white/15 bg-black/40 px-3 py-2 font-mono text-[9px] text-white/80 backdrop-blur transition hover:border-lime-200/60 hover:text-lime-200" type="button" aria-label="Pause 3D animation" aria-pressed="false">
             <span class="motion-toggle-icon" aria-hidden="true">Ⅱ</span>
@@ -297,6 +297,15 @@
           <p class="quiz-feedback" role="status" aria-live="polite">Pick the answer you think is right.</p>
           <button class="button button-primary quiz-next" type="button" hidden>Next question <span aria-hidden="true">→</span></button>
         </div>
+        <details class="easter-hints">
+          <summary>Want a hint for the hidden Easter eggs?</summary>
+          <p>There are seven little discoveries tucked into the page. Hints are revealed one at a time.</p>
+          <div class="hint-controls">
+            <button class="hint-button" type="button">Reveal a hint <span aria-hidden="true">→</span></button>
+            <span class="hint-count">0 / 7</span>
+          </div>
+          <p class="hint-output" role="status" aria-live="polite"></p>
+        </details>
       </section>
     </main>
 
@@ -305,7 +314,7 @@
       <a class="wordmark" href="#home" aria-label="Back to top">yv<span>.</span></a>
       <span>Designed &amp; built by Yash Vardhan</span>
       <div><a href="https://github.com/yashvardhan45" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://linkedin.com/in/yash-vardhan-40676b1b7" target="_blank" rel="noreferrer">LinkedIn ↗</a></div>
-      <span class="copyright">© 2026</span>
+      <button class="copyright copyright-secret" type="button" aria-label="Reveal a hidden footer message">© 2026</button>
     </footer>
     <script type="module" src="scripts/minigames.js"></script>
     <script type="module" src="scripts/easter-eggs.js"></script>

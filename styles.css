@@ -46,6 +46,7 @@ a { color: inherit; text-decoration: none; }
 .eyebrow, .section-index, .card-topline, .detail-label { color: var(--green); font: 10px var(--mono); letter-spacing: .08em; }
 .eyebrow { display: flex; align-items: center; gap: 10px; }
 .status-dot, .current-label i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px #cbf27a80; }
+.status-dot { flex: 0 0 7px; padding: 0; border: 0; cursor: pointer; }
 .eyebrow-divider { color: var(--quiet); margin-inline: 2px; }
 .hero h1 { margin: 27px 0 19px; font: 700 clamp(46px, 6vw, 72px)/1.08 var(--display); letter-spacing: -.065em; }
 .accent { color: var(--green); }
@@ -295,12 +296,27 @@ a { color: inherit; text-decoration: none; }
 .quiz-feedback { min-height: 34px; margin: 14px 0 0; color: #a4ada1; font-size: 10px; line-height: 1.7; }
 .quiz-next[hidden] { display: none; }
 .quiz-next { min-height: 38px; margin-top: 12px; padding-inline: 12px; border: 0; font-size: 10px; }
+.easter-hints { grid-column: 1 / -1; margin-top: -28px; padding: 17px 19px; border: 1px solid #2e372e; background: #141815; }
+.easter-hints summary { color: #b7c1b2; font: 10px var(--mono); cursor: pointer; }
+.easter-hints summary:hover { color: var(--green); }
+.easter-hints > p { max-width: 650px; margin: 12px 0; color: #8f998d; font-size: 10px; line-height: 1.7; }
+.hint-controls { display: flex; align-items: center; gap: 12px; }
+.hint-button { padding: 8px 10px; border: 1px solid #46533e; background: #1b2219; color: var(--green); font: 9px var(--mono); cursor: pointer; }
+.hint-button:hover { border-color: var(--green); }
+.hint-button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.hint-button:disabled { cursor: default; opacity: .7; }
+.hint-button span { padding-left: 5px; }
+.hint-count { color: #727d70; font: 8px var(--mono); }
+.easter-hints .hint-output { min-height: 15px; color: #c1ceb8; }
 .secret-toast { position: fixed; z-index: 110; right: 22px; bottom: 20px; max-width: min(370px, calc(100vw - 40px)); padding: 13px 17px; border: 1px solid #5b7448; background: #171d17f2; box-shadow: 0 10px 34px #0007; color: #e2edda; font: 10px/1.6 var(--mono); opacity: 0; transform: translateY(12px); transition: opacity .25s ease, transform .25s ease; pointer-events: none; }
 .secret-toast.is-visible { opacity: 1; transform: translateY(0); }
 html.egg-palette { --green: #e5a5f2; --orange: #79e0ed; }
 html.egg-signature .hero h1 .accent { animation: egg-glow .8s ease-in-out 3 alternate; }
 html.egg-orbit .hero-visual { filter: hue-rotate(100deg); transition: filter .5s ease; }
 html.egg-loop .wordmark span { animation: egg-spin .8s ease-in-out 3; }
+html.egg-status .status-dot { animation: status-glow .3s ease-in-out 6 alternate; transform: scale(1.7); }
+html.egg-footer .copyright-secret { color: var(--green); letter-spacing: .12em; }
+html.egg-pulsar .three-canvas { filter: hue-rotate(130deg) saturate(1.5); }
 @keyframes egg-glow { to { text-shadow: 0 0 30px #cbf27a9c; } }
 @keyframes egg-spin { 50% { transform: rotate(180deg) scale(1.35); } }
 
@@ -328,6 +344,7 @@ html.egg-loop .wordmark span { animation: egg-spin .8s ease-in-out 3; }
   .game-footer { gap: 10px; }
   .quiz-section { grid-template-columns: .7fr 1.3fr; gap: 28px; }
   .quiz-card { padding: 18px; }
+  .easter-hints { margin-top: -14px; }
   .timeline::before { left: 151px; }
   .timeline-entry { grid-template-columns: 120px 32px 1fr; gap: 14px; }
   .skills-grid { gap: 0 20px; }
@@ -369,6 +386,7 @@ html.egg-loop .wordmark span { animation: egg-spin .8s ease-in-out 3; }
   .quiz-heading h2 { font-size: 42px; }
   .quiz-options { grid-template-columns: 1fr; }
   .quiz-card { padding: 17px; }
+  .easter-hints { margin-top: -10px; }
   .experience-section .section { padding-block: 73px; }
   .timeline::before { left: 7px; }
   .timeline-entry { position: relative; grid-template-columns: 1fr; gap: 0; padding: 0 0 39px 28px; }
@@ -395,6 +413,7 @@ html.egg-loop .wordmark span { animation: egg-spin .8s ease-in-out 3; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
   .hero-copy, .status-dot, .work-card.is-visible .dashboard-bars i, .work-card.is-visible .picasso-frame, .work-card.is-visible .event-flow > i { animation: none !important; }
+  .egg-status .status-dot { animation: none !important; }
   .reaction-display .pulse-orbit { animation: none !important; }
   .egg-signature .hero h1 .accent, .egg-loop .wordmark span { animation: none !important; }
   .js-motion .forecast-art .chart-line { stroke-dashoffset: 0; }
