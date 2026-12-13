@@ -33,6 +33,10 @@ for (const entry of gameEntries) {
     firefly.style.setProperty("--firefly-top", positions[edge].top);
     firefly.style.setProperty("--idle-x", randomOffset(28));
     firefly.style.setProperty("--idle-y", randomOffset(22));
+    for (let waypoint = 1; waypoint <= 3; waypoint += 1) {
+      firefly.style.setProperty(`--drift-x${waypoint}`, randomOffset(10));
+      firefly.style.setProperty(`--drift-y${waypoint}`, randomOffset(10));
+    }
     firefly.style.setProperty(
       "--firefly-angle",
       `${Math.round(Math.random() * 360)}deg`,
@@ -43,7 +47,11 @@ for (const entry of gameEntries) {
     );
     firefly.style.setProperty(
       "--firefly-speed",
-      `${(1.8 + Math.random() * 2).toFixed(2)}s`,
+      `${(8 + Math.random() * 10).toFixed(2)}s`,
+    );
+    firefly.style.setProperty(
+      "--firefly-dim-speed",
+      `${(2.5 + Math.random() * 3).toFixed(2)}s`,
     );
     firefly.style.setProperty(
       "--firefly-delay",
