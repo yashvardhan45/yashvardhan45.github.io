@@ -1,5 +1,6 @@
 const root = document.documentElement;
 const unlockButton = document.querySelector("#unlock-games");
+const buttonLabel = unlockButton?.querySelector(".game-gate-title");
 const firstArena = document.querySelector('[data-milestone-arena="forecasting"]');
 
 function createFirefly() {
@@ -47,16 +48,25 @@ function createFirefly() {
   return firefly;
 }
 
-if (!unlockButton || !firstArena) {
+if (!unlockButton || !buttonLabel || !firstArena) {
   throw new Error("Game unlock button or forecasting arena is missing from the page.");
 }
 
 unlockButton.append(...Array.from({ length: 7 }, createFirefly));
 
 function unlockEveryGame() {
-  if (root.classList.contains("games-unlocked")) return;
+  if (root.classList.contains("games-unlocked")) {
+    window.location.reload();
+    return;
+  }
+
   root.classList.remove("games-locked");
   root.classList.add("games-unlocked");
+  buttonLabel.textContent = "Reset score";
+  unlockButton.setAttribute(
+    "aria-label",
+    "Reset all game scores and progress",
+  );
   window.requestAnimationFrame(() => {
     window.requestAnimationFrame(() => {
       firstArena.scrollIntoView({
