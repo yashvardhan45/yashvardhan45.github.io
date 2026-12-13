@@ -14,20 +14,25 @@ for (const entry of gameEntries) {
     "aria-label",
     "Unlock all mini-games across the portfolio",
   );
-  const kicker = document.createElement("span");
-  kicker.className = "game-gate-kicker";
-  kicker.textContent = "ONE KEY UNLOCKS EVERYTHING";
   const title = document.createElement("span");
   title.className = "game-gate-title";
   title.textContent = "Unlock all games";
-  const hint = document.createElement("span");
-  hint.className = "game-gate-hint";
-  hint.textContent = "Click to reveal the full arcade";
-  const arrow = document.createElement("span");
-  arrow.className = "game-gate-arrow";
-  arrow.setAttribute("aria-hidden", "true");
-  arrow.textContent = "";
-  button.append(kicker, title, hint, arrow);
+  const fireflies = Array.from({ length: 7 }, (_, index) => {
+    const firefly = document.createElement("span");
+    firefly.className = `game-gate-firefly firefly-${index + 1}`;
+    firefly.setAttribute("aria-hidden", "true");
+    return firefly;
+  });
+  button.append(title, ...fireflies);
+  button.addEventListener("pointermove", (event) => {
+    const bounds = button.getBoundingClientRect();
+    button.style.setProperty("--pointer-x", `${event.clientX - bounds.left}px`);
+    button.style.setProperty("--pointer-y", `${event.clientY - bounds.top}px`);
+  });
+  button.addEventListener("pointerleave", () => {
+    button.style.removeProperty("--pointer-x");
+    button.style.removeProperty("--pointer-y");
+  });
   entry.prepend(button);
   gateButtons.push(button);
 }
