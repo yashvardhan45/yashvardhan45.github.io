@@ -1,3 +1,5 @@
+import { awardGameScore } from "./game-score.js";
+
 const signalCanvas = document.querySelector(".signal-canvas");
 const signalStart = document.querySelector(".signal-start");
 
@@ -100,12 +102,13 @@ if (signalCanvas && signalStart) {
       frameId = 0;
       signalStart.disabled = false;
       signalStart.querySelector(".signal-start-label").textContent = "Play again";
-      statusOutput.textContent = won
-        ? "All signals caught. Nice work!"
-        : `Time's up. You caught ${score} of ${targetScore}.`;
       timeOutput.textContent = won
         ? `${Math.max(0, Math.ceil((deadline - performance.now()) / 1000))}s`
         : "0s";
+      if (won) awardGameScore(100, "Signal Catch bonus");
+      statusOutput.textContent = won
+        ? "All signals caught. +100 XP bonus!"
+        : `Time's up. You caught ${score} of ${targetScore}.`;
       draw(performance.now());
     }
 
@@ -129,6 +132,7 @@ if (signalCanvas && signalStart) {
 
       if (Math.hypot(player.x - signal.x, player.y - signal.y) < 22) {
         score += 1;
+        awardGameScore(25, "Signal Catch");
         scoreOutput.textContent = `${score} / ${targetScore}`;
         if (score >= targetScore) {
           endGame(true);
@@ -268,15 +272,17 @@ if (reactionButton) {
 
     if (phase === "ready") {
       const elapsed = Math.round(performance.now() - readyAt);
+      const points = Math.max(25, 300 - Math.floor(elapsed / 2));
+      awardGameScore(points, "Pulse Check");
       showState("result");
       prompt.textContent = `${elapsed} MS`;
       buttonLabel.textContent = "Try again";
       if (elapsed < best) {
         best = elapsed;
         bestOutput.textContent = `${best} ms`;
-        status.textContent = "New personal best!";
+        status.textContent = `New personal best! +${points} XP.`;
       } else {
-        status.textContent = `Reaction time: ${elapsed} ms. Try to beat your best.`;
+        status.textContent = `Reaction time: ${elapsed} ms. +${points} XP. Try to beat your best.`;
       }
       return;
     }

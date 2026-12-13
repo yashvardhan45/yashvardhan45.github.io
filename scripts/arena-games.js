@@ -1,4 +1,5 @@
 import { arenas } from "./arena-data.js";
+import { awardGameScore, createSharedScoreBadge } from "./game-score.js";
 
 function createElement(tag, className, text) {
   const element = document.createElement(tag);
@@ -56,6 +57,8 @@ function mountArena(mount, arena, arenaIndex) {
   header.append(label, checkpointCount, progress);
 
   const hud = createElement("div", "arena-hud");
+  const globalScoreBlock = createElement("div", "arena-stat arena-global-stat");
+  globalScoreBlock.append(createSharedScoreBadge("ALL GAMES"));
   const scoreOutput = createElement("strong", "arena-score", "0000");
   const streakOutput = createElement("strong", "arena-streak", "×0");
   const energyOutput = createElement("strong", "arena-energy", "● ● ●");
@@ -65,7 +68,7 @@ function mountArena(mount, arena, arenaIndex) {
   streakBlock.append(createElement("span", "", "STREAK"), streakOutput);
   const energyBlock = createElement("div", "arena-stat");
   energyBlock.append(createElement("span", "", "ENERGY"), energyOutput);
-  hud.append(scoreBlock, streakBlock, energyBlock);
+  hud.append(globalScoreBlock, scoreBlock, streakBlock, energyBlock);
 
   const instruction = createElement(
     "p",
@@ -268,8 +271,7 @@ function mountArena(mount, arena, arenaIndex) {
       streak = 0;
       if (energy <= 0) {
         energy = 3;
-        score = Math.max(0, score - 50);
-        feedback.textContent = `Signal lost. Energy restored; no checkpoints lost. Hint: it starts with “${Array.from(milestone.term)[0]}”. Try the same signal again.`;
+        feedback.textContent = `Energy recharged and streak reset; no checkpoint lost. Hint: it starts with “${Array.from(milestone.term)[0]}”. Try the same signal again.`;
       } else {
         feedback.textContent = `Not decoded. Energy -1. Hint: it starts with “${Array.from(milestone.term)[0]}”. Try again.`;
       }
@@ -281,13 +283,15 @@ function mountArena(mount, arena, arenaIndex) {
     roundSolved = true;
     streak += 1;
     bestStreak = Math.max(bestStreak, streak);
-    score += 100 + Math.min(streak - 1, 4) * 25;
+    const points = 100 + Math.min(streak - 1, 4) * 25;
+    score += points;
+    awardGameScore(points, arena.label);
     completedCount += 1;
     root.dataset.state = "solved";
     form.hidden = true;
     showTechnicalDetail(milestone, currentIndex);
     updateHud();
-    feedback.textContent = `Signal decoded! +${100 + Math.min(streak - 1, 4) * 25} XP${streak > 1 ? ` · ${streak} checkpoint streak` : ""}. Technical checkpoint unlocked.`;
+    feedback.textContent = `Signal decoded! +${points} XP${streak > 1 ? ` · ${streak} checkpoint streak` : ""}. Technical checkpoint unlocked.`;
     status.textContent = "CHECKPOINT UNLOCKED";
     next.hidden = false;
 
