@@ -70,7 +70,9 @@ if (card) {
     answered = true;
     const current = questions[questionIndex];
     const isCorrect = answerIndex === current.correct;
-    if (isCorrect) score += 1;
+    if (isCorrect) {
+      score += 1;
+    }
     scoreOutput.textContent = `${score} CORRECT`;
 
     [...options.children].forEach((option, index) => {
