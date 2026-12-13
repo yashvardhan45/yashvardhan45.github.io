@@ -17,22 +17,43 @@ for (const entry of gameEntries) {
   const title = document.createElement("span");
   title.className = "game-gate-title";
   title.textContent = "Unlock all games";
-  const fireflies = Array.from({ length: 7 }, (_, index) => {
+  const fireflies = Array.from({ length: 7 }, () => {
     const firefly = document.createElement("span");
-    firefly.className = `game-gate-firefly firefly-${index + 1}`;
+    firefly.className = "game-gate-firefly";
     firefly.setAttribute("aria-hidden", "true");
+    const edge = Math.floor(Math.random() * 4);
+    const alongEdge = `${Math.random() * 100}%`;
+    const positions = [
+      { left: alongEdge, top: "0%" },
+      { left: "100%", top: alongEdge },
+      { left: alongEdge, top: "100%" },
+      { left: "0%", top: alongEdge },
+    ];
+    const randomOffset = (maximum) =>
+      `${Math.round((Math.random() * 2 - 1) * maximum)}px`;
+    firefly.style.setProperty("--firefly-left", positions[edge].left);
+    firefly.style.setProperty("--firefly-top", positions[edge].top);
+    firefly.style.setProperty("--idle-x", randomOffset(28));
+    firefly.style.setProperty("--idle-y", randomOffset(22));
+    firefly.style.setProperty(
+      "--firefly-angle",
+      `${Math.round(Math.random() * 360)}deg`,
+    );
+    firefly.style.setProperty(
+      "--firefly-size",
+      `${(2.5 + Math.random() * 2.5).toFixed(1)}px`,
+    );
+    firefly.style.setProperty(
+      "--firefly-speed",
+      `${(1.8 + Math.random() * 2).toFixed(2)}s`,
+    );
+    firefly.style.setProperty(
+      "--firefly-delay",
+      `${(-Math.random() * 2).toFixed(2)}s`,
+    );
     return firefly;
   });
   button.append(title, ...fireflies);
-  button.addEventListener("pointermove", (event) => {
-    const bounds = button.getBoundingClientRect();
-    button.style.setProperty("--pointer-x", `${event.clientX - bounds.left}px`);
-    button.style.setProperty("--pointer-y", `${event.clientY - bounds.top}px`);
-  });
-  button.addEventListener("pointerleave", () => {
-    button.style.removeProperty("--pointer-x");
-    button.style.removeProperty("--pointer-y");
-  });
   entry.prepend(button);
   gateButtons.push(button);
 }
